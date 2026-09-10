@@ -44,7 +44,7 @@ body {
 }
 
 body {
-    background: linear-gradient(135deg, #2C001E 0%, #0a0510 50%, #1a0a20 100%);
+    background: #0d0710;
     color: var(--text-primary);
 }
 
@@ -74,6 +74,19 @@ body {
 }
 
 /* ===================================
+   3D Wallpaper
+   =================================== */
+.wallpaper {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* ===================================
    Welcome Screen
    =================================== */
 .welcome-screen {
@@ -82,7 +95,7 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(135deg, rgba(44, 0, 30, 0.95), rgba(93, 78, 132, 0.9));
+    background: rgba(20, 10, 18, 0.6);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -146,24 +159,20 @@ body {
 .welcome-name {
     font-size: 4.5rem;
     font-weight: 700;
-    background: linear-gradient(90deg, #fff, var(--ubuntu-orange), #fff);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: var(--ubuntu-orange-light);
     margin-bottom: 15px;
-    animation: shimmer 3s ease-in-out infinite;
-    background-size: 200% auto;
+    animation: glowPulse 3s ease-in-out infinite;
 }
 
-@keyframes shimmer {
+@keyframes glowPulse {
 
     0%,
     100% {
-        background-position: 0% center;
+        text-shadow: 0 0 24px rgba(233, 84, 32, 0.35);
     }
 
     50% {
-        background-position: 100% center;
+        text-shadow: 0 0 46px rgba(233, 84, 32, 0.75);
     }
 }
 
@@ -358,6 +367,10 @@ body {
     background: rgba(255, 255, 255, 0.1);
 }
 
+.desktop-icon:active {
+    transform: scale(0.93);
+}
+
 .desktop-icon.selected {
     background: rgba(233, 84, 32, 0.3);
 }
@@ -405,11 +418,18 @@ body {
 
 .window.open {
     display: flex;
-    animation: windowOpen 0.3s ease;
+}
+
+/* Genie effect: the window flies out of / back into its dock icon.
+   --genie-dx/dy/scale are set from JS just before each animation starts. */
+.window.materializing {
+    animation: genieIn 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-origin: center center;
 }
 
 .window.closing {
-    animation: windowClose 0.2s ease forwards;
+    animation: genieOut 0.22s cubic-bezier(0.55, 0, 0.85, 0.35) forwards;
+    transform-origin: center center;
 }
 
 .window.maximized {
@@ -424,22 +444,35 @@ body {
     display: none;
 }
 
-@keyframes windowOpen {
+@keyframes genieIn {
     from {
         opacity: 0;
-        transform: scale(0.95);
+        border-radius: 50%;
+        transform: translate(var(--genie-dx, 0), var(--genie-dy, 0)) scale(var(--genie-scale, 0.1));
+    }
+
+    60% {
+        border-radius: 14px;
     }
 
     to {
         opacity: 1;
-        transform: scale(1);
+        border-radius: 12px;
+        transform: translate(0, 0) scale(1);
     }
 }
 
-@keyframes windowClose {
+@keyframes genieOut {
+    from {
+        opacity: 1;
+        border-radius: 12px;
+        transform: translate(0, 0) scale(1);
+    }
+
     to {
         opacity: 0;
-        transform: scale(0.95);
+        border-radius: 50%;
+        transform: translate(var(--genie-dx, 0), var(--genie-dy, 0)) scale(var(--genie-scale, 0.1));
     }
 }
 
@@ -545,7 +578,7 @@ body {
     align-items: center;
     gap: 12px;
     padding: 14px 18px;
-    background: linear-gradient(135deg, rgba(233, 84, 32, 0.15), rgba(119, 41, 83, 0.15));
+    background: rgba(233, 84, 32, 0.12);
     border: 1px solid rgba(233, 84, 32, 0.3);
     border-radius: 10px;
     margin-bottom: 20px;
@@ -603,7 +636,7 @@ body {
 .about-avatar {
     width: 90px;
     height: 90px;
-    background: linear-gradient(135deg, var(--ubuntu-orange), var(--ubuntu-purple));
+    background: var(--ubuntu-orange);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -788,7 +821,7 @@ body {
 .skill-bar {
     height: 100%;
     width: var(--level);
-    background: linear-gradient(90deg, var(--ubuntu-orange), var(--ubuntu-orange-light));
+    background: var(--ubuntu-orange);
     border-radius: 3px;
     transition: width 1s ease;
 }
@@ -872,7 +905,7 @@ body {
 }
 
 .project-card.featured {
-    background: linear-gradient(135deg, rgba(233, 84, 32, 0.1), rgba(119, 41, 83, 0.1));
+    background: rgba(233, 84, 32, 0.08);
     border-color: rgba(233, 84, 32, 0.3);
 }
 
@@ -926,6 +959,112 @@ body {
 }
 
 /* ===================================
+   Publications Window
+   =================================== */
+.publications-window {
+    padding: 25px;
+}
+
+.publications-window h2 {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+}
+
+.pub-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.pub-card {
+    display: flex;
+    gap: 15px;
+    padding: 18px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: var(--transition-base);
+}
+
+.pub-card:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(233, 84, 32, 0.3);
+    transform: translateY(-3px);
+}
+
+.pub-icon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: rgba(233, 84, 32, 0.12);
+    color: var(--ubuntu-orange);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pub-info h3 {
+    font-size: 1rem;
+    line-height: 1.4;
+    margin-bottom: 8px;
+}
+
+.pub-authors {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.pub-me {
+    color: var(--ubuntu-orange);
+}
+
+.pub-venue {
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.pub-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.pub-tags span {
+    padding: 3px 10px;
+    background: rgba(233, 84, 32, 0.1);
+    border: 1px solid rgba(233, 84, 32, 0.3);
+    border-radius: 12px;
+    font-size: 11px;
+    color: var(--ubuntu-orange);
+}
+
+.pub-links {
+    display: flex;
+    gap: 16px;
+}
+
+.pub-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--ubuntu-orange);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    transition: var(--transition-fast);
+}
+
+.pub-links a:hover {
+    text-decoration: underline;
+    transform: translateY(-1px);
+}
+
+/* ===================================
    Experience Window
    =================================== */
 .experience-window {
@@ -967,7 +1106,7 @@ body {
     top: 0;
     bottom: 0;
     width: 2px;
-    background: linear-gradient(180deg, var(--ubuntu-orange), var(--ubuntu-purple));
+    background: var(--ubuntu-orange);
 }
 
 .timeline-item {
@@ -1099,6 +1238,40 @@ body {
     transform: scale(1.15) translateY(-6px);
 }
 
+.dock-item:active {
+    transform: scale(1.02) translateY(-2px);
+}
+
+.dock-item.bounce {
+    animation: dockBounce 0.55s cubic-bezier(0.28, 1.55, 0.5, 1) 1;
+}
+
+@keyframes dockBounce {
+    0% {
+        transform: translateY(0);
+    }
+
+    30% {
+        transform: translateY(-18px);
+    }
+
+    50% {
+        transform: translateY(0);
+    }
+
+    68% {
+        transform: translateY(-8px);
+    }
+
+    84% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
 .dock-item.active::after {
     content: '';
     position: absolute;
@@ -1188,6 +1361,36 @@ body {
 }
 
 /* ===================================
+   Click Ripple
+   =================================== */
+.click-ripple {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 12px;
+    height: 12px;
+    margin-left: -6px;
+    margin-top: -6px;
+    border-radius: 50%;
+    border: 2px solid var(--ubuntu-orange);
+    pointer-events: none;
+    z-index: 9999;
+    animation: rippleExpand 0.6s ease-out forwards;
+}
+
+@keyframes rippleExpand {
+    from {
+        transform: scale(0);
+        opacity: 0.8;
+    }
+
+    to {
+        transform: scale(16);
+        opacity: 0;
+    }
+}
+
+/* ===================================
    Responsive
    =================================== */
 @media (max-width: 768px) {
@@ -1252,5 +1455,210 @@ body {
 
     .social-links {
         display: none;
+    }
+}
+
+/* ===================================
+   Skills - 3D Tag Sphere
+   =================================== */
+.skills-orbit {
+    margin-bottom: 26px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.skills-orbit.collapsed .tag-sphere {
+    display: none;
+}
+
+.tag-sphere {
+    position: relative;
+    height: 340px;
+    margin: 0 auto;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    background: rgba(20, 10, 18, 0.3);
+    box-shadow: inset 0 0 90px rgba(233, 84, 32, 0.14);
+}
+
+.tag-sphere.dragging {
+    cursor: grabbing;
+}
+
+.tag3d {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    padding: 5px 11px;
+    border-radius: 20px;
+    background: rgba(233, 84, 32, 0.12);
+    border: 1px solid rgba(233, 84, 32, 0.32);
+    color: var(--ubuntu-orange);
+    font-size: 12px;
+    line-height: 1;
+    white-space: nowrap;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+}
+
+.tag3d[data-cat="ai"] {
+    background: rgba(119, 41, 83, 0.22);
+    border-color: rgba(180, 110, 160, 0.4);
+    color: #d9a7cd;
+}
+
+.tag3d[data-cat="web"] {
+    background: rgba(46, 130, 140, 0.16);
+    border-color: rgba(90, 190, 200, 0.35);
+    color: #7fd4dd;
+}
+
+.tag3d[data-cat="tools"] {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: var(--text-secondary);
+}
+
+.skills-orbit-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.orbit-toggle {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--text-secondary);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.orbit-toggle:hover {
+    background: rgba(233, 84, 32, 0.2);
+    border-color: rgba(233, 84, 32, 0.45);
+    color: var(--text-primary);
+}
+
+/* ===================================
+   3D Viewer Window
+   =================================== */
+.viewer-content {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.viewer-stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    background: #14101a;
+}
+
+.viewer-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    touch-action: none;
+}
+
+.viewer-canvas:active {
+    cursor: grabbing;
+}
+
+.viewer-hud {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    right: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    pointer-events: none;
+    font-family: 'Ubuntu Mono', monospace;
+    font-size: 11px;
+}
+
+.viewer-backend {
+    padding: 3px 9px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #7ee0b8;
+}
+
+.viewer-tip {
+    color: rgba(255, 255, 255, 0.45);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.viewer-controls {
+    display: flex;
+    gap: 8px;
+    padding: 12px 14px;
+    background: rgba(20, 20, 20, 0.75);
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.viewer-shape {
+    flex: 1;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.viewer-shape:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+}
+
+.viewer-shape.active {
+    background: rgba(233, 84, 32, 0.2);
+    border-color: rgba(233, 84, 32, 0.5);
+    color: var(--ubuntu-orange);
+}
+
+@media (max-width: 768px) {
+    .tag-sphere {
+        height: 260px;
+    }
+
+    .viewer-tip {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tag-sphere {
+        cursor: default;
+    }
+
+    .window.materializing,
+    .window.closing,
+    .dock-item.bounce,
+    .click-ripple {
+        animation: none !important;
+    }
+
+    .window.materializing {
+        opacity: 1;
     }
 }
