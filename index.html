@@ -9,181 +9,152 @@
   <meta name="color-scheme" content="only light">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link href="https://fonts.googleapis.com/css2?family=Asap:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
-
-<nav class="nav">
-  <div class="nav-inner">
-    <div class="nav-links">
-      <a href="#top">About</a>
-      <a href="#publications">Publications</a>
-      <a href="#research">Research</a>
-      <a href="#teaching">Teaching</a>
-      <a href="#awards">Awards</a>
-    </div>
-  </div>
-</nav>
-
-<main class="page" id="top">
+<main class="page">
 
   <header class="intro">
-    <img class="photo" src="photo.jpg" alt="Sijan Shrestha">
-    <div>
+    <div class="intro-text">
       <h1>Sijan Shrestha</h1>
-      <p class="role">B.S. Computer Science, Howard University</p>
-      <p class="contact">
-        <a href="mailto:sijan.shrestha0112@gmail.com">Email</a>
-        <a href="https://github.com/shrsijan">GitHub</a>
-        <a href="https://linkedin.com/in/shrsijan">LinkedIn</a>
-      </p>
+      <p>I'm a senior studying Computer Science at <a href="https://howard.edu">Howard University</a>.
+        My research is at the intersection of artificial intelligence and embedded systems: designing and
+        deploying efficient neural networks in constrained environments, where compute, memory, and power
+        are limited.</p>
+      <p>I'm a project lead on <a href="https://e4e.ucsd.edu/fishsense">FishSense</a> with
+        <a href="https://e4e.ucsd.edu">Engineers for Exploration</a> at UC San Diego, advised by
+        <a href="https://kastner.ucsd.edu">Ryan Kastner</a> and Curt Schurgers. I've also worked on pruning
+        LUT-based neural network ensembles for FPGAs, retrieval-augmented generation, and OCR for historical
+        archives.</p>
+      <p>I'm a UC-HBCU Matthew Henson Fellow (2025–2027) and was an MSRC Scholar at Howard's
+        Moorland-Spingarn Research Center (2024–2026).</p>
     </div>
+    <img class="photo" src="photo.jpg" alt="Sijan Shrestha">
   </header>
 
-  <section class="bio">
-    <p>I am a senior studying Computer Science at <a href="https://howard.edu">Howard University</a>.
-      My research sits at the intersection of artificial intelligence and embedded systems: designing
-      and deploying efficient neural networks in constrained environments, where compute, memory, and
-      power are limited.</p>
-    <p>I am a project lead on <a href="https://e4e.ucsd.edu/fishsense">FishSense</a> with
-      <a href="https://e4e.ucsd.edu">Engineers for Exploration</a> at UC San Diego, advised by
-      <a href="https://kastner.ucsd.edu">Dr. Ryan Kastner</a> and Dr. Curt Schurgers. There I build fish
-      detection and species ID models and deploy depth estimation on edge NPU hardware. I have also worked
-      on pruning LUT-based neural network ensembles for FPGAs, retrieval-augmented generation, and OCR for
-      historical archives.</p>
-    <p>I am a UC-HBCU Matthew Henson Fellow (2025–2027) and was an MSRC Scholar at Howard's
-      Moorland-Spingarn Research Center (2024–2026).</p>
+  <p class="links">
+    <a href="https://linkedin.com/in/shrsijan">LinkedIn</a>
+    <a href="https://github.com/shrsijan">Github</a>
+  </p>
+  <p class="email">sijan.shrestha0112 at gmail dot com</p>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="publications">Publications</button>
+    <button class="tab" data-tab="research">Research</button>
+    <button class="tab" data-tab="teaching">Teaching</button>
+    <button class="tab" data-tab="awards">Awards</button>
+    <button class="tab" data-tab="service">Service</button>
+  </nav>
+
+  <section class="panel active" id="publications">
+    <div class="pub">
+      <div class="title">Immersive AR/VR Learning to Enhance Pedestrian Safety</div>
+      <div>Aayush Bashyal, <b>Sijan Shrestha</b>, Bijaya Poudel, Sara Kamanmalek, Sanjib Sharma</div>
+      <div class="venue"><i>ASCE 2027: The Infrastructure and Engineering Experience</i>, Philadelphia, PA, Mar 2027. Accepted.</div>
+    </div>
+    <div class="pub">
+      <div class="title">Scaling In-Air Monocular Depth Models for Underwater Environments Using Single-Point Ground Truth</div>
+      <div>Shuzheng Zhang, Christopher L. Crutchfield, <b>Sijan Shrestha</b>, Curt Schurgers, Ryan Kastner</div>
+      <div class="venue"><i>ACM International Conference on Underwater Networks and Systems (WUWNet)</i>, Hong Kong, 2026.</div>
+    </div>
+    <div class="pub">
+      <div class="title">Howard University-AI4PC at SemEval-2026 Task 8: Query Reformulation and Dense-Lexical Retrieval Fusion for Multi-Turn Retrieval-Augmented Generation</div>
+      <div><b>Sijan Shrestha</b>, Saurav Aryal</div>
+      <div class="venue"><i>Proceedings of the 20th International Workshop on Semantic Evaluation (SemEval-2026)</i>, ACL, pp. 2533–2539, 2026. 2nd of 29 teams.</div>
+    </div>
+    <div class="pub">
+      <div class="title">FishSense Mobile: A Mobile Device App for On-Deck Fisheries Management Operations</div>
+      <div>Christopher L. Crutchfield, Nykolas Rekasius, Anu Jajodia, Theodore Darci-Maher, <b>Sijan Shrestha</b>, Aayushka Budhathoki, Annabelle Chen, Brendon Mwamba, Zach Merson, Shawn Doyle, Grace Turner, Jakob Tallman, Cole Wilson, Jack Elstner, Brice X. Semmens, Curt Schurgers, Ryan Kastner</div>
+      <div class="venue"><i>IEEE OCEANS 2025 – Great Lakes</i>, Chicago, IL, pp. 1–10, Sep 2025.</div>
+    </div>
+    <div class="pub">
+      <div class="title">FishSense Lite: Experiences Automating Human Labeling by Aiming for Result Parity</div>
+      <div>Christopher L. Crutchfield, Shuzheng Zhang, Omair Qazi, <b>Sijan Shrestha</b>, Prakriti Subedi, Nathan Hui, Alli Candelmo, Jennifer Loch, Brice X. Semmens, Curt Schurgers, Ryan Kastner</div>
+      <div class="venue">In submission, 2026.</div>
+    </div>
+    <div class="pub">
+      <div class="title">SoK: The Last 10 Years of Firmware Security</div>
+      <div>Stephen Nwagwughiagwu, <b>Sijan Shrestha</b>, Biraj Dahal, Ifeoluwakiitan Ayandosu, Marcela S. Melara, Jeremy Blackstone</div>
+      <div class="venue"><i>ACM Computing Surveys</i>, under review, 2026.</div>
+    </div>
   </section>
 
-  <section id="publications">
-    <h2>Publications</h2>
-    <ol class="pubs">
-      <li>
-        <span class="title">Immersive AR/VR Learning to Enhance Pedestrian Safety</span>
-        <span class="authors">Aayush Bashyal, <b>Sijan Shrestha</b>, Bijaya Poudel, Sara Kamanmalek, Sanjib Sharma</span>
-        <span class="venue"><em>ASCE 2027: The Infrastructure and Engineering Experience</em>, Philadelphia, PA, March 2027. Accepted.</span>
-      </li>
-      <li>
-        <span class="title">Scaling In-Air Monocular Depth Models for Underwater Environments Using Single-Point Ground Truth</span>
-        <span class="authors">Shuzheng Zhang, Christopher L. Crutchfield, <b>Sijan Shrestha</b>, Curt Schurgers, Ryan Kastner</span>
-        <span class="venue"><em>ACM International Conference on Underwater Networks and Systems (WUWNet)</em>, Hong Kong, 2026.</span>
-      </li>
-      <li>
-        <span class="title">Howard University-AI4PC at SemEval-2026 Task 8: Query Reformulation and Dense-Lexical Retrieval Fusion for Multi-Turn Retrieval-Augmented Generation</span>
-        <span class="authors"><b>Sijan Shrestha</b>, Saurav Aryal</span>
-        <span class="venue"><em>Proceedings of the 20th International Workshop on Semantic Evaluation (SemEval-2026)</em>, ACL, pp. 2533–2539, 2026. <b>2nd of 29 teams.</b></span>
-      </li>
-      <li>
-        <span class="title">FishSense Mobile: A Mobile Device App for On-Deck Fisheries Management Operations</span>
-        <span class="authors">Christopher L. Crutchfield, Nykolas Rekasius, Anu Jajodia, Theodore Darci-Maher, <b>Sijan Shrestha</b>, Aayushka Budhathoki, Annabelle Chen, Brendon Mwamba, Zach Merson, Shawn Doyle, Grace Turner, Jakob Tallman, Cole Wilson, Jack Elstner, Brice X. Semmens, Curt Schurgers, Ryan Kastner</span>
-        <span class="venue"><em>IEEE OCEANS 2025 – Great Lakes</em>, Chicago, IL, pp. 1–10, September 2025.</span>
-      </li>
-    </ol>
-    <h3>Under review</h3>
-    <ol class="pubs" start="5">
-      <li>
-        <span class="title">FishSense Lite: Experiences Automating Human Labeling by Aiming for Result Parity</span>
-        <span class="authors">Christopher L. Crutchfield, Shuzheng Zhang, Omair Qazi, <b>Sijan Shrestha</b>, Prakriti Subedi, Nathan Hui, Alli Candelmo, Jennifer Loch, Brice X. Semmens, Curt Schurgers, Ryan Kastner</span>
-        <span class="venue">In submission, 2026.</span>
-      </li>
-      <li>
-        <span class="title">SoK: The Last 10 Years of Firmware Security</span>
-        <span class="authors">Stephen Nwagwughiagwu, <b>Sijan Shrestha</b>, Biraj Dahal, Ifeoluwakiitan Ayandosu, Marcela S. Melara, Jeremy Blackstone</span>
-        <span class="venue"><em>ACM Computing Surveys</em>, under review, 2026.</span>
-      </li>
-    </ol>
-  </section>
-
-  <section id="research">
-    <h2>Research</h2>
-
-    <h3>Current</h3>
-    <div class="exp">
-      <div class="row"><b>UC San Diego, FishSense</b><span class="when">Jun 2025 – Present</span></div>
-      <p class="sub">Project Lead, Engineers for Exploration · Advisors: Dr. Ryan Kastner, Dr. Curt Schurgers</p>
+  <section class="panel" id="research">
+    <div class="item"><span class="date">Jun 2025 – Present</span><div>
+      <b>UC San Diego, FishSense</b>, Project Lead, Engineers for Exploration
+      <div class="note">Advisors: Ryan Kastner, Curt Schurgers</div>
       <ul>
         <li>Built fish detection and species ID models for FishSense Mobile and integrated LiDAR depth to compute 3D snout-to-fork length, measuring within 1.92 cm of manual measuring boards (R² = 0.994).</li>
         <li>Deployed DA3Metric-Large depth estimation on the Rubik Pi 3's NPU using ONNX Runtime and QNN EP with an A16W8 quantized decoder, running 23× faster than CPU at 0.56% depth error vs. FP32.</li>
-      </ul>
-    </div>
-
-    <h3>Past</h3>
-    <div class="exp">
-      <div class="row"><b>UC San Diego, Kastner Research Group</b><span class="when">Jun 2026 – Aug 2026</span></div>
-      <p class="sub">Visiting Scholar, AmigoLUT Ensemble Pruning · Advisor: Dr. Ryan Kastner</p>
+      </ul></div></div>
+    <div class="item"><span class="date">Jun – Aug 2026</span><div>
+      <b>UC San Diego, Kastner Research Group</b>, Visiting Scholar
+      <div class="note">AmigoLUT Ensemble Pruning · Advisor: Ryan Kastner</div>
       <ul>
         <li>Pruned a 32-member AmigoLUT (LUT-based NNs) ensemble to 8 via k-means member selection and fine-tuning, reaching 98.14% on MNIST vs. 96.83% for an 8-member ensemble trained from scratch at equal LUT cost.</li>
         <li>Outperformed the full 32-member ensemble (97.46%) with 4× fewer estimated LUTs on Xilinx VU9P.</li>
-      </ul>
-    </div>
-    <div class="exp">
-      <div class="row"><b>Howard University, Civil and Environmental Engineering</b><span class="when">Mar 2026 – Jun 2026</span></div>
-      <p class="sub">Undergraduate Researcher · Advisor: Dr. Sanjib Sharma</p>
-      <ul><li>Built the simulation logic for a VR pedestrian safety trainer for children on Meta Quest 3.</li></ul>
-    </div>
-    <div class="exp">
-      <div class="row"><b>Howard University, Moorland-Spingarn Research Center</b><span class="when">Sep 2024 – Jun 2026</span></div>
-      <p class="sub">MSRC Scholar</p>
+      </ul></div></div>
+    <div class="item"><span class="date">Mar – Jun 2026</span><div>
+      <b>Howard University, Civil and Environmental Engineering</b>, Undergraduate Researcher
+      <div class="note">Advisor: Sanjib Sharma</div>
+      <ul><li>Built the simulation logic for a VR pedestrian safety trainer for children on Meta Quest 3.</li></ul></div></div>
+    <div class="item"><span class="date">Sep 2025 – Mar 2026</span><div>
+      <b>Howard University, AI4PC Lab</b>, Undergraduate Researcher
+      <div class="note">Advisor: Saurav Aryal</div>
+      <ul><li>Designed a training-free multi-turn RAG pipeline (Llama-3.3-70B) with query rewriting, HyDE, RRF-fused BM25 and dense retrieval, and reranking, placing 2nd of 29 teams at SemEval-2026 Task 8.</li></ul></div></div>
+    <div class="item"><span class="date">Sep 2024 – Jun 2026</span><div>
+      <b>Howard University, Moorland-Spingarn Research Center</b>, MSRC Scholar
       <ul>
         <li>Raised Black Press Archives digitization throughput by 20% with automated OCR and Mask R-CNN segmentation.</li>
         <li>Trained neural network-based OCR models that increased coverage by 30% in old microfilm scans.</li>
-      </ul>
-    </div>
-    <div class="exp">
-      <div class="row"><b>Howard University, AI4PC Lab</b><span class="when">Sep 2025 – Mar 2026</span></div>
-      <p class="sub">Undergraduate Researcher · Advisor: Dr. Saurav Aryal</p>
-      <ul><li>Designed a training-free multi-turn RAG pipeline (Llama-3.3-70B) with query rewriting, HyDE, RRF-fused BM25 and dense retrieval, and reranking, placing 2nd of 29 teams at SemEval-2026 Task 8.</li></ul>
-    </div>
-    <div class="exp">
-      <div class="row"><b>Howard University, Department of Mathematics</b><span class="when">Jan 2025 – May 2025</span></div>
-      <p class="sub">Undergraduate Researcher · Advisor: Dr. Meenakshi Nerolu</p>
-      <ul><li>Automated the Maclaurin series-based Differential Transform Method in Python and compared its accuracy against Runge–Kutta solvers.</li></ul>
-    </div>
-    <div class="exp">
-      <div class="row"><b>Howard University</b><span class="when">Jun 2024 – Aug 2024</span></div>
-      <p class="sub">Undergraduate Research Assistant · Advisor: Dr. Anietie Andy</p>
-      <ul><li>Predicted customer behavior from 1M+ Amazon and Yelp reviews, improving accuracy by 10% using LLM-based sentiment analysis.</li></ul>
-    </div>
-    <div class="exp">
-      <div class="row"><b>Howard University, AIM-AHEAD Connect</b><span class="when">Oct 2023 – May 2024</span></div>
-      <p class="sub">Research and Technical Support Assistant · Advisor: Dr. Legand Burge</p>
-      <ul><li>Supported 50+ health researchers in Python and machine learning; built a retrieval-based help desk chatbot.</li></ul>
-    </div>
+      </ul></div></div>
+    <div class="item"><span class="date">Jan – May 2025</span><div>
+      <b>Howard University, Department of Mathematics</b>, Undergraduate Researcher
+      <div class="note">Advisor: Meenakshi Nerolu</div>
+      <ul><li>Automated the Maclaurin series-based Differential Transform Method in Python and compared its accuracy against Runge–Kutta solvers.</li></ul></div></div>
+    <div class="item"><span class="date">Jun – Aug 2024</span><div>
+      <b>Howard University</b>, Undergraduate Research Assistant
+      <div class="note">Advisor: Anietie Andy</div>
+      <ul><li>Predicted customer behavior from 1M+ Amazon and Yelp reviews, improving accuracy by 10% using LLM-based sentiment analysis.</li></ul></div></div>
+    <div class="item"><span class="date">Oct 2023 – May 2024</span><div>
+      <b>Howard University, AIM-AHEAD Connect</b>, Research and Technical Support Assistant
+      <div class="note">Advisor: Legand Burge</div>
+      <ul><li>Supported 50+ health researchers in Python and machine learning; built a retrieval-based help desk chatbot.</li></ul></div></div>
   </section>
 
-  <section id="teaching">
-    <h2>Teaching &amp; Mentorship</h2>
-    <ul class="list">
-      <li><div class="row"><span>Teaching Assistant, Fundamentals of Algorithms, Howard University</span><span class="when">Fall 2026</span></div></li>
-      <li><div class="row"><span>Mentor to Nandita Raj Kumar and Amrit Raj Pokhrel (undergraduate) on camera and laser calibration for underwater 3D reconstruction</span><span class="when">2026 – Present</span></div></li>
-      <li><div class="row"><span>Mentor to five high school students on heritage-site datasets and classifiers across Nepal (Uunchai Summer Program)</span><span class="when">Summer 2026</span></div></li>
-      <li><div class="row"><span>Teaching Assistant, Introduction to Data Science, Howard University</span><span class="when">Spring 2025</span></div></li>
-    </ul>
+  <section class="panel" id="teaching">
+    <div class="item"><span class="date">Fall 2026</span><div>Teaching Assistant, Fundamentals of Algorithms, Howard University</div></div>
+    <div class="item"><span class="date">2026 – Present</span><div>Mentor to Nandita Raj Kumar and Amrit Raj Pokhrel (undergraduate) on camera and laser calibration for underwater 3D reconstruction</div></div>
+    <div class="item"><span class="date">Summer 2026</span><div>Mentor to five high school students on heritage-site datasets and classifiers across Nepal (Uunchai Summer Program)</div></div>
+    <div class="item"><span class="date">Spring 2025</span><div>Teaching Assistant, Introduction to Data Science, Howard University</div></div>
   </section>
 
-  <section id="awards">
-    <h2>Awards</h2>
-    <ul class="list">
-      <li><div class="row"><span>Tapia Conference Scholarship and Poster Award</span><span class="when">Sep 2026</span></div></li>
-      <li><div class="row"><span>H &amp; H Robinson Scholarship</span><span class="when">Aug 2026</span></div></li>
-      <li><div class="row"><span>Google Capacity Scholarship</span><span class="when">Jan 2026</span></div></li>
-      <li><div class="row"><span>UC-HBCU Matthew Henson Fellowship, UC San Diego</span><span class="when">2025 – 2027</span></div></li>
-      <li><div class="row"><span>MSRC Scholar, Moorland-Spingarn Research Center, Howard University</span><span class="when">2024 – 2026</span></div></li>
-      <li><div class="row"><span>Founders Scholarship, Howard University</span><span class="when">2023 – 2027</span></div></li>
-      <li><div class="row"><span>Dean's List, Howard University</span><span class="when">2023 – Present</span></div></li>
-    </ul>
+  <section class="panel" id="awards">
+    <div class="item"><span class="date">Sep 2026</span><div>Tapia Conference Scholarship and Poster Award</div></div>
+    <div class="item"><span class="date">Aug 2026</span><div>H &amp; H Robinson Scholarship</div></div>
+    <div class="item"><span class="date">Jan 2026</span><div>Google Capacity Scholarship</div></div>
+    <div class="item"><span class="date">2025 – 2027</span><div>UC-HBCU Matthew Henson Fellowship, UC San Diego</div></div>
+    <div class="item"><span class="date">2024 – 2026</span><div>MSRC Scholar, Moorland-Spingarn Research Center, Howard University</div></div>
+    <div class="item"><span class="date">2023 – 2027</span><div>Founders Scholarship, Howard University</div></div>
+    <div class="item"><span class="date">2023 – Present</span><div>Dean's List, Howard University</div></div>
   </section>
 
-  <section id="service">
-    <h2>Service</h2>
-    <ul class="list">
-      <li><div class="row"><span>Vice President (2026–2027), Secretary (2025–2026), Howard University Nepalese Students Association</span><span class="when">2025 – Present</span></div></li>
-      <li><div class="row"><span>Reviewer, SemEval-2026 Task 8 system description papers</span><span class="when">2026</span></div></li>
-    </ul>
+  <section class="panel" id="service">
+    <div class="item"><span class="date">2025 – Present</span><div>Vice President (2026–2027), Secretary (2025–2026), Howard University Nepalese Students Association</div></div>
+    <div class="item"><span class="date">2026</span><div>Reviewer, SemEval-2026 Task 8 system description papers</div></div>
   </section>
 
-  <footer>Last updated November 2026</footer>
 </main>
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  function show(id) {
+    tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === id));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === id));
+  }
+  tabs.forEach(t => t.addEventListener('click', () => { show(t.dataset.tab); history.replaceState(null, '', '#' + t.dataset.tab); }));
+  const h = location.hash.slice(1);
+  if (document.getElementById(h)?.classList.contains('panel')) show(h);
+</script>
 </body>
 </html>
