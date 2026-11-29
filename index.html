@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sijan Shrestha</title>
-  <meta name="description" content="Sijan Shrestha: CS undergraduate at Howard University researching efficient neural networks for embedded and edge systems.">
+  <meta name="description" content="Sijan Shrestha: Computer Science undergraduate at Howard University working on efficient neural networks for embedded systems.">
   <meta name="author" content="Sijan Shrestha">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,144 +12,173 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<main class="page">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-name" href="#top">Sijan Shrestha</a>
+    <div class="nav-links">
+      <a href="#publications">Publications</a>
+      <a href="#research">Research</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#awards">Awards</a>
+    </div>
+  </div>
+</nav>
+
+<main class="page" id="top">
 
   <header class="intro">
-    <img class="photo" src="photo.jpg" alt="Sijan Shrestha" onerror="this.style.display='none'">
-    <div class="intro-text">
+    <img class="photo" src="photo.jpg" alt="Sijan Shrestha">
+    <div>
       <h1>Sijan Shrestha</h1>
       <p class="role">B.S. Computer Science, Howard University</p>
-      <p class="links">
-        <a href="mailto:sijan.shrestha0112@gmail.com">Email</a> /
-        <a href="https://github.com/shrsijan">GitHub</a> /
+      <p class="contact">
+        <a href="mailto:sijan.shrestha0112@gmail.com">Email</a>
+        <a href="https://github.com/shrsijan">GitHub</a>
         <a href="https://linkedin.com/in/shrsijan">LinkedIn</a>
       </p>
-
-      <p>I am a senior studying Computer Science at <a href="https://howard.edu">Howard University</a>.
-        My research sits at the intersection of <strong>artificial intelligence and embedded systems</strong>.
-        I study how to design and deploy efficient neural networks in constrained environments,
-        where compute, memory, and power are limited.</p>
-
-      <p>I am a project lead on <a href="https://e4e.ucsd.edu/fishsense">FishSense</a> with
-        <a href="https://e4e.ucsd.edu">Engineers for Exploration</a> at UC San Diego, advised by
-        <a href="https://kastner.ucsd.edu">Dr. Ryan Kastner</a> and Dr. Curt Schurgers. There I build fish detection
-        and species ID models and deploy depth estimation on edge NPU hardware. I have also worked on
-        pruning LUT-based neural network ensembles for FPGAs, retrieval-augmented generation, and OCR for
-        historical archives.</p>
-
-      <p>I am a UC-HBCU Matthew Henson Fellow and an MSRC Scholar.</p>
     </div>
   </header>
 
-  <section>
-    <h2>News</h2>
-    <ul class="news">
-      <li><span class="date">Sep 2026</span> Received the Tapia Conference Scholarship and a Poster Award.</li>
-      <li><span class="date">Aug 2026</span> Finished my visiting scholar summer in the Kastner Research Group at UCSD on AmigoLUT ensemble pruning.</li>
-      <li><span class="date">2026</span> Paper on scaling monocular depth models for underwater environments at WUWNet 2026.</li>
-      <li><span class="date">2026</span> Our AR/VR pedestrian safety paper was accepted to ASCE 2027.</li>
-      <li><span class="date">2026</span> Placed 2nd of 29 teams at SemEval-2026 Task 8 (multi-turn RAG).</li>
-      <li><span class="date">Sep 2025</span> FishSense Mobile paper published at IEEE OCEANS 2025.</li>
-    </ul>
+  <section class="bio">
+    <p>I am a senior studying Computer Science at <a href="https://howard.edu">Howard University</a>.
+      My research sits at the intersection of artificial intelligence and embedded systems: designing
+      and deploying efficient neural networks in constrained environments, where compute, memory, and
+      power are limited.</p>
+    <p>I am a project lead on <a href="https://e4e.ucsd.edu/fishsense">FishSense</a> with
+      <a href="https://e4e.ucsd.edu">Engineers for Exploration</a> at UC San Diego, advised by
+      <a href="https://kastner.ucsd.edu">Dr. Ryan Kastner</a> and Dr. Curt Schurgers. There I build fish
+      detection and species ID models and deploy depth estimation on edge NPU hardware. I have also worked
+      on pruning LUT-based neural network ensembles for FPGAs, retrieval-augmented generation, and OCR for
+      historical archives.</p>
+    <p>I am a UC-HBCU Matthew Henson Fellow (2025–2027) and was an MSRC Scholar at Howard's
+      Moorland-Spingarn Research Center (2024–2026).</p>
   </section>
 
-  <section>
+  <section id="publications">
     <h2>Publications</h2>
     <ol class="pubs">
       <li>
-        <p class="title">Immersive AR/VR Learning to Enhance Pedestrian Safety</p>
-        <p class="authors">Aayush Bashyal, <b>Sijan Shrestha</b>, Bijaya Poudel, Sara Kamanmalek, Sanjib Sharma</p>
-        <p class="venue"><em>ASCE 2027: The Infrastructure and Engineering Experience</em>, Philadelphia, PA. <span class="tag">Accepted</span></p>
+        <span class="title">Immersive AR/VR Learning to Enhance Pedestrian Safety</span>
+        <span class="authors">Aayush Bashyal, <b>Sijan Shrestha</b>, Bijaya Poudel, Sara Kamanmalek, Sanjib Sharma</span>
+        <span class="venue"><em>ASCE 2027: The Infrastructure and Engineering Experience</em>, Philadelphia, PA, March 2027. Accepted.</span>
       </li>
       <li>
-        <p class="title">Scaling In-Air Monocular Depth Models for Underwater Environments Using Single-Point Ground Truth</p>
-        <p class="authors">Shuzheng Zhang, Christopher L. Crutchfield, <b>Sijan Shrestha</b>, Curt Schurgers, Ryan Kastner</p>
-        <p class="venue"><em>ACM International Conference on Underwater Networks and Systems (WUWNet)</em>, Hong Kong, 2026.</p>
+        <span class="title">Scaling In-Air Monocular Depth Models for Underwater Environments Using Single-Point Ground Truth</span>
+        <span class="authors">Shuzheng Zhang, Christopher L. Crutchfield, <b>Sijan Shrestha</b>, Curt Schurgers, Ryan Kastner</span>
+        <span class="venue"><em>ACM International Conference on Underwater Networks and Systems (WUWNet)</em>, Hong Kong, 2026.</span>
       </li>
       <li>
-        <p class="title">Howard University-AI4PC at SemEval-2026 Task 8: Query Reformulation and Dense-Lexical Retrieval Fusion for Multi-Turn Retrieval-Augmented Generation</p>
-        <p class="authors"><b>Sijan Shrestha</b>, Saurav Aryal</p>
-        <p class="venue"><em>Proceedings of the 20th International Workshop on Semantic Evaluation (SemEval-2026)</em>, ACL, pp. 2533–2539, 2026.</p>
+        <span class="title">Howard University-AI4PC at SemEval-2026 Task 8: Query Reformulation and Dense-Lexical Retrieval Fusion for Multi-Turn Retrieval-Augmented Generation</span>
+        <span class="authors"><b>Sijan Shrestha</b>, Saurav Aryal</span>
+        <span class="venue"><em>Proceedings of the 20th International Workshop on Semantic Evaluation (SemEval-2026)</em>, ACL, pp. 2533–2539, 2026. <b>2nd of 29 teams.</b></span>
       </li>
       <li>
-        <p class="title">FishSense Mobile: A Mobile Device App for On-Deck Fisheries Management Operations</p>
-        <p class="authors">Christopher L. Crutchfield, Nykolas Rekasius, Anu Jajodia, Theodore Darci-Maher, <b>Sijan Shrestha</b>, Aayushka Budhathoki, Annabelle Chen, Brendon Mwamba, Zach Merson, Shawn Doyle, Grace Turner, Jakob Tallman, Cole Wilson, Jack Elstner, Brice X. Semmens, Curt Schurgers, Ryan Kastner</p>
-        <p class="venue"><em>IEEE OCEANS 2025 – Great Lakes</em>, Chicago, IL, pp. 1–10, Sep 2025.</p>
+        <span class="title">FishSense Mobile: A Mobile Device App for On-Deck Fisheries Management Operations</span>
+        <span class="authors">Christopher L. Crutchfield, Nykolas Rekasius, Anu Jajodia, Theodore Darci-Maher, <b>Sijan Shrestha</b>, Aayushka Budhathoki, Annabelle Chen, Brendon Mwamba, Zach Merson, Shawn Doyle, Grace Turner, Jakob Tallman, Cole Wilson, Jack Elstner, Brice X. Semmens, Curt Schurgers, Ryan Kastner</span>
+        <span class="venue"><em>IEEE OCEANS 2025 – Great Lakes</em>, Chicago, IL, pp. 1–10, September 2025.</span>
+      </li>
+    </ol>
+    <h3>Under review</h3>
+    <ol class="pubs" start="5">
+      <li>
+        <span class="title">FishSense Lite: Experiences Automating Human Labeling by Aiming for Result Parity</span>
+        <span class="authors">Christopher L. Crutchfield, Shuzheng Zhang, Omair Qazi, <b>Sijan Shrestha</b>, Prakriti Subedi, Nathan Hui, Alli Candelmo, Jennifer Loch, Brice X. Semmens, Curt Schurgers, Ryan Kastner</span>
+        <span class="venue">In submission, 2026.</span>
       </li>
       <li>
-        <p class="title">FishSense Lite: Experiences Automating Human Labeling by Aiming for Result Parity</p>
-        <p class="authors">Christopher L. Crutchfield, Shuzheng Zhang, Omair Qazi, <b>Sijan Shrestha</b>, Prakriti Subedi, Nathan Hui, Alli Candelmo, Jennifer Loch, Brice X. Semmens, Curt Schurgers, Ryan Kastner</p>
-        <p class="venue"><span class="tag">In submission</span>, 2026.</p>
-      </li>
-      <li>
-        <p class="title">SoK: The Last 10 Years of Firmware Security</p>
-        <p class="authors">Stephen Nwagwughiagwu, <b>Sijan Shrestha</b>, Biraj Dahal, Ifeoluwakiitan Ayandosu, Marcela S. Melara, Jeremy Blackstone</p>
-        <p class="venue"><em>ACM Computing Surveys</em>. <span class="tag">Under review</span>, 2026.</p>
+        <span class="title">SoK: The Last 10 Years of Firmware Security</span>
+        <span class="authors">Stephen Nwagwughiagwu, <b>Sijan Shrestha</b>, Biraj Dahal, Ifeoluwakiitan Ayandosu, Marcela S. Melara, Jeremy Blackstone</span>
+        <span class="venue"><em>ACM Computing Surveys</em>, under review, 2026.</span>
       </li>
     </ol>
   </section>
 
-  <section>
+  <section id="research">
     <h2>Research</h2>
+
+    <h3>Current</h3>
     <div class="exp">
-      <div class="exp-head"><b>UC San Diego, FishSense</b> <span>Jun 2025 – Present</span></div>
-      <p class="exp-sub">Project Lead, Engineers for Exploration · Advisors: Dr. Ryan Kastner, Dr. Curt Schurgers</p>
-      <p>Built fish detection and species ID models for FishSense Mobile and integrated LiDAR depth to compute 3D snout-to-fork length, measuring within 1.92 cm of manual measuring boards (R² = 0.994). Deployed DA3Metric-Large depth estimation on the Rubik Pi 3 NPU using ONNX Runtime and QNN EP with an A16W8 quantized decoder, running 23× faster than CPU at 0.56% depth error vs. FP32.</p>
-    </div>
-    <div class="exp">
-      <div class="exp-head"><b>UC San Diego, Kastner Research Group</b> <span>Jun 2026 – Aug 2026</span></div>
-      <p class="exp-sub">Visiting Scholar · Advisor: Dr. Ryan Kastner</p>
-      <p>Pruned a 32-member AmigoLUT (LUT-based NNs) ensemble to 8 via k-means member selection and fine-tuning, reaching 98.14% on MNIST vs. 96.83% for an 8-member ensemble trained from scratch at equal LUT cost. Outperformed the full 32-member ensemble (97.46%) with 4× fewer estimated LUTs on Xilinx VU9P.</p>
-    </div>
-    <div class="exp">
-      <div class="exp-head"><b>Howard University, AI4PC Lab</b> <span>Sep 2025 – Mar 2026</span></div>
-      <p class="exp-sub">Undergraduate Researcher · Advisor: Dr. Saurav Aryal</p>
-      <p>Designed a training-free multi-turn RAG pipeline (Llama-3.3-70B) with query rewriting, HyDE, RRF-fused BM25 and dense retrieval, and reranking. 2nd of 29 teams at SemEval-2026 Task 8.</p>
-    </div>
-    <div class="exp">
-      <div class="exp-head"><b>Howard University, Moorland-Spingarn Research Center</b> <span>Sep 2024 – Jun 2026</span></div>
-      <p class="exp-sub">MSRC Scholar</p>
-      <p>Raised Black Press Archives digitization throughput by 20% with automated OCR and Mask R-CNN segmentation; trained neural network-based OCR models that increased coverage by 30% in old microfilm scans.</p>
-    </div>
-    <details class="more">
-      <summary>Earlier research</summary>
+      <div class="row"><b>UC San Diego, FishSense</b><span class="when">Jun 2025 – Present</span></div>
+      <p class="sub">Project Lead, Engineers for Exploration · Advisors: Dr. Ryan Kastner, Dr. Curt Schurgers</p>
       <ul>
-        <li><b>Civil &amp; Environmental Engineering</b>, Howard (2026). Simulation logic for a VR pedestrian safety trainer for children on Meta Quest 3. Advisor: Dr. Sanjib Sharma.</li>
-        <li><b>Department of Mathematics</b>, Howard (2025). Automated the Maclaurin series-based Differential Transform Method in Python and compared its accuracy against Runge–Kutta solvers. Advisor: Dr. Meenakshi Nerolu.</li>
-        <li><b>Howard University</b> (2024). Predicted customer behavior from 1M+ Amazon and Yelp reviews, improving accuracy by 10% using LLM-based sentiment analysis. Advisor: Dr. Anietie Andy.</li>
-        <li><b>AIM-AHEAD Connect</b> (2023–2024). Supported 50+ health researchers in Python and machine learning; built a retrieval-based help desk chatbot. Advisor: Dr. Legand Burge.</li>
+        <li>Built fish detection and species ID models for FishSense Mobile and integrated LiDAR depth to compute 3D snout-to-fork length, measuring within 1.92 cm of manual measuring boards (R² = 0.994).</li>
+        <li>Deployed DA3Metric-Large depth estimation on the Rubik Pi 3's NPU using ONNX Runtime and QNN EP with an A16W8 quantized decoder, running 23× faster than CPU at 0.56% depth error vs. FP32.</li>
       </ul>
-    </details>
+    </div>
+
+    <h3>Past</h3>
+    <div class="exp">
+      <div class="row"><b>UC San Diego, Kastner Research Group</b><span class="when">Jun 2026 – Aug 2026</span></div>
+      <p class="sub">Visiting Scholar, AmigoLUT Ensemble Pruning · Advisor: Dr. Ryan Kastner</p>
+      <ul>
+        <li>Pruned a 32-member AmigoLUT (LUT-based NNs) ensemble to 8 via k-means member selection and fine-tuning, reaching 98.14% on MNIST vs. 96.83% for an 8-member ensemble trained from scratch at equal LUT cost.</li>
+        <li>Outperformed the full 32-member ensemble (97.46%) with 4× fewer estimated LUTs on Xilinx VU9P.</li>
+      </ul>
+    </div>
+    <div class="exp">
+      <div class="row"><b>Howard University, Civil and Environmental Engineering</b><span class="when">Mar 2026 – Jun 2026</span></div>
+      <p class="sub">Undergraduate Researcher · Advisor: Dr. Sanjib Sharma</p>
+      <ul><li>Built the simulation logic for a VR pedestrian safety trainer for children on Meta Quest 3.</li></ul>
+    </div>
+    <div class="exp">
+      <div class="row"><b>Howard University, Moorland-Spingarn Research Center</b><span class="when">Sep 2024 – Jun 2026</span></div>
+      <p class="sub">MSRC Scholar</p>
+      <ul>
+        <li>Raised Black Press Archives digitization throughput by 20% with automated OCR and Mask R-CNN segmentation.</li>
+        <li>Trained neural network-based OCR models that increased coverage by 30% in old microfilm scans.</li>
+      </ul>
+    </div>
+    <div class="exp">
+      <div class="row"><b>Howard University, AI4PC Lab</b><span class="when">Sep 2025 – Mar 2026</span></div>
+      <p class="sub">Undergraduate Researcher · Advisor: Dr. Saurav Aryal</p>
+      <ul><li>Designed a training-free multi-turn RAG pipeline (Llama-3.3-70B) with query rewriting, HyDE, RRF-fused BM25 and dense retrieval, and reranking, placing 2nd of 29 teams at SemEval-2026 Task 8.</li></ul>
+    </div>
+    <div class="exp">
+      <div class="row"><b>Howard University, Department of Mathematics</b><span class="when">Jan 2025 – May 2025</span></div>
+      <p class="sub">Undergraduate Researcher · Advisor: Dr. Meenakshi Nerolu</p>
+      <ul><li>Automated the Maclaurin series-based Differential Transform Method in Python and compared its accuracy against Runge–Kutta solvers.</li></ul>
+    </div>
+    <div class="exp">
+      <div class="row"><b>Howard University</b><span class="when">Jun 2024 – Aug 2024</span></div>
+      <p class="sub">Undergraduate Research Assistant · Advisor: Dr. Anietie Andy</p>
+      <ul><li>Predicted customer behavior from 1M+ Amazon and Yelp reviews, improving accuracy by 10% using LLM-based sentiment analysis.</li></ul>
+    </div>
+    <div class="exp">
+      <div class="row"><b>Howard University, AIM-AHEAD Connect</b><span class="when">Oct 2023 – May 2024</span></div>
+      <p class="sub">Research and Technical Support Assistant · Advisor: Dr. Legand Burge</p>
+      <ul><li>Supported 50+ health researchers in Python and machine learning; built a retrieval-based help desk chatbot.</li></ul>
+    </div>
   </section>
 
-  <section>
+  <section id="teaching">
     <h2>Teaching &amp; Mentorship</h2>
-    <ul class="plain">
-      <li>Teaching Assistant, Fundamentals of Algorithms, Howard University <span class="date-r">Fall 2026</span></li>
-      <li>Teaching Assistant, Introduction to Data Science, Howard University <span class="date-r">Spring 2025</span></li>
-      <li>Mentor to two undergraduates on camera and laser calibration for underwater 3D reconstruction <span class="date-r">2026 – Present</span></li>
-      <li>Mentor to five high school students on heritage-site classifiers across Nepal (Uunchai Summer Program) <span class="date-r">Summer 2026</span></li>
+    <ul class="list">
+      <li><div class="row"><span>Teaching Assistant, Fundamentals of Algorithms, Howard University</span><span class="when">Fall 2026</span></div></li>
+      <li><div class="row"><span>Mentor to Nandita Raj Kumar and Amrit Raj Pokhrel (undergraduate) on camera and laser calibration for underwater 3D reconstruction</span><span class="when">2026 – Present</span></div></li>
+      <li><div class="row"><span>Mentor to five high school students on heritage-site datasets and classifiers across Nepal (Uunchai Summer Program)</span><span class="when">Summer 2026</span></div></li>
+      <li><div class="row"><span>Teaching Assistant, Introduction to Data Science, Howard University</span><span class="when">Spring 2025</span></div></li>
     </ul>
   </section>
 
-  <section>
+  <section id="awards">
     <h2>Awards</h2>
-    <ul class="plain">
-      <li>Tapia Conference Scholarship and Poster Award <span class="date-r">Sep 2026</span></li>
-      <li>H &amp; H Robinson Scholarship <span class="date-r">Aug 2026</span></li>
-      <li>Google Capacity Scholarship <span class="date-r">Jan 2026</span></li>
-      <li>UC-HBCU Matthew Henson Fellowship, UC San Diego <span class="date-r">2025 – 2027</span></li>
-      <li>MSRC Scholar, Moorland-Spingarn Research Center <span class="date-r">2024 – 2026</span></li>
-      <li>Founders Scholarship, Howard University <span class="date-r">2023 – 2027</span></li>
-      <li>Dean's List, Howard University <span class="date-r">2023 – Present</span></li>
+    <ul class="list">
+      <li><div class="row"><span>Tapia Conference Scholarship and Poster Award</span><span class="when">Sep 2026</span></div></li>
+      <li><div class="row"><span>H &amp; H Robinson Scholarship</span><span class="when">Aug 2026</span></div></li>
+      <li><div class="row"><span>Google Capacity Scholarship</span><span class="when">Jan 2026</span></div></li>
+      <li><div class="row"><span>UC-HBCU Matthew Henson Fellowship, UC San Diego</span><span class="when">2025 – 2027</span></div></li>
+      <li><div class="row"><span>MSRC Scholar, Moorland-Spingarn Research Center, Howard University</span><span class="when">2024 – 2026</span></div></li>
+      <li><div class="row"><span>Founders Scholarship, Howard University</span><span class="when">2023 – 2027</span></div></li>
+      <li><div class="row"><span>Dean's List, Howard University</span><span class="when">2023 – Present</span></div></li>
     </ul>
   </section>
 
-  <section>
+  <section id="service">
     <h2>Service</h2>
-    <ul class="plain">
-      <li>Reviewer, SemEval-2026 Task 8 system description papers <span class="date-r">2026</span></li>
-      <li>Vice President (2026–27), Secretary (2025–26), Howard University Nepalese Students Association <span class="date-r">2025 – Present</span></li>
+    <ul class="list">
+      <li><div class="row"><span>Vice President (2026–2027), Secretary (2025–2026), Howard University Nepalese Students Association</span><span class="when">2025 – Present</span></div></li>
+      <li><div class="row"><span>Reviewer, SemEval-2026 Task 8 system description papers</span><span class="when">2026</span></div></li>
     </ul>
   </section>
 
