@@ -1,5 +1,6 @@
 :root{--text:#1f1f1f;--muted:#6b6b6b;--link:#1a5fb4;--rule:#ececec}
 *{box-sizing:border-box}
+html{background:#fff;color-scheme:only light}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:#fff;color:var(--text);font:17px/1.65 "Source Serif 4",Georgia,serif}
 a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
