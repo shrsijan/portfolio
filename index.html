@@ -1,658 +1,159 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sijan Shrestha - Computer Science Student at Howard University">
-    <meta name="keywords" content="Sijan Shrestha, Developer, Computer Science, Portfolio, Howard University">
-    <meta name="author" content="Sijan Shrestha">
-    <meta property="og:title" content="Sijan Shrestha | Portfolio">
-    <meta property="og:description" content="Computer Science Student at Howard University">
-    <meta property="og:type" content="website">
-    <title>Sijan Shrestha | Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&family=Ubuntu+Mono&display=swap"
-        rel="stylesheet">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='5' fill='%232C001E'/><g fill='none' stroke='%23E95420' stroke-width='1.7' stroke-linejoin='round'><path d='M12 4.2 19 8v8l-7 3.8L5 16V8l7-3.8z'/><path d='M5 8l7 3.9L19 8M12 11.9v7.9'/></g></svg>">
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sijan Shrestha</title>
+  <meta name="description" content="Sijan Shrestha: CS undergraduate at Howard University researching efficient neural networks for embedded and edge systems.">
+  <meta name="author" content="Sijan Shrestha">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
+<main class="page">
 
-    <!-- Live 3D wallpaper (WebGPU compute particles, WebGL2 fallback) -->
-    <canvas class="wallpaper" id="wallpaper" aria-hidden="true"></canvas>
+  <header class="intro">
+    <img class="photo" src="photo.jpg" alt="Sijan Shrestha" onerror="this.style.display='none'">
+    <div class="intro-text">
+      <h1>Sijan Shrestha</h1>
+      <p class="role">B.S. Computer Science, Howard University</p>
+      <p class="links">
+        <a href="mailto:sijan.shrestha0112@gmail.com">Email</a> /
+        <a href="https://github.com/shrsijan">GitHub</a> /
+        <a href="https://linkedin.com/in/shrsijan">LinkedIn</a>
+      </p>
 
-    <!-- Welcome Screen -->
-    <div class="welcome-screen" id="welcome-screen">
-        <div class="welcome-content">
-            <h1 class="welcome-greeting">Hello, I'm</h1>
-            <h2 class="welcome-name">Sijan Shrestha</h2>
-            <p class="welcome-tagline">Computer Science @ Howard University</p>
-            <div class="welcome-hint">
-                <span>Click anywhere to continue</span>
-            </div>
-        </div>
+      <p>I am a senior studying Computer Science at <a href="https://howard.edu">Howard University</a>.
+        My research sits at the intersection of <strong>artificial intelligence and embedded systems</strong>.
+        I study how to design and deploy efficient neural networks in constrained environments,
+        where compute, memory, and power are limited.</p>
+
+      <p>I am a project lead on <a href="https://e4e.ucsd.edu/fishsense">FishSense</a> with
+        <a href="https://e4e.ucsd.edu">Engineers for Exploration</a> at UC San Diego, advised by
+        <a href="https://kastner.ucsd.edu">Dr. Ryan Kastner</a> and Dr. Curt Schurgers. There I build fish detection
+        and species ID models and deploy depth estimation on edge NPU hardware. I have also worked on
+        pruning LUT-based neural network ensembles for FPGAs, retrieval-augmented generation, and OCR for
+        historical archives.</p>
+
+      <p>I am a UC-HBCU Matthew Henson Fellow and an MSRC Scholar.</p>
     </div>
+  </header>
 
-    <!-- Desktop Environment -->
-    <div class="desktop" id="desktop">
-        <!-- Top Panel -->
-        <div class="top-panel">
-            <div class="panel-left">
-                <span class="panel-name">Sijan Shrestha</span>
-            </div>
-            <div class="panel-center">
-                <span class="panel-time" id="panel-time"></span>
-            </div>
-            <div class="panel-right">
-                <div class="social-links">
-                    <a href="mailto:sijan.shrestha0112@gmail.com" class="social-link" title="Email">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
-                        </svg>
-                    </a>
-                    <a href="https://linkedin.com/in/shrsijan" target="_blank" class="social-link" title="LinkedIn">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                        </svg>
-                    </a>
-                    <a href="https://github.com/shrsijan" target="_blank" class="social-link" title="GitHub">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                        </svg>
-                    </a>
-                </div>
-            </div>
-        </div>
+  <section>
+    <h2>News</h2>
+    <ul class="news">
+      <li><span class="date">Sep 2026</span> Received the Tapia Conference Scholarship and a Poster Award.</li>
+      <li><span class="date">Aug 2026</span> Finished my visiting scholar summer in the Kastner Research Group at UCSD on AmigoLUT ensemble pruning.</li>
+      <li><span class="date">2026</span> Paper on scaling monocular depth models for underwater environments at WUWNet 2026.</li>
+      <li><span class="date">2026</span> Our AR/VR pedestrian safety paper was accepted to ASCE 2027.</li>
+      <li><span class="date">2026</span> Placed 2nd of 29 teams at SemEval-2026 Task 8 (multi-turn RAG).</li>
+      <li><span class="date">Sep 2025</span> FishSense Mobile paper published at IEEE OCEANS 2025.</li>
+    </ul>
+  </section>
 
-        <!-- Desktop Area -->
-        <div class="desktop-area" id="desktop-area">
-            <!-- Desktop Icons -->
-            <div class="desktop-icons">
-                <div class="desktop-icon" data-window="about">
-                    <div class="icon-image">
-                        <svg width="36" height="36" viewBox="0 0 24 24" fill="white">
-                            <path
-                                d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z" />
-                        </svg>
-                    </div>
-                    <span class="icon-label">About Me</span>
-                </div>
-                <div class="desktop-icon" data-window="skills">
-                    <div class="icon-image">
-                        <svg width="36" height="36" viewBox="0 0 24 24" fill="white">
-                            <path
-                                d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22l-1.91 3.32c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.07.63-.07.94s.02.63.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" />
-                        </svg>
-                    </div>
-                    <span class="icon-label">Skills</span>
-                </div>
-                <div class="desktop-icon" data-window="projects">
-                    <div class="icon-image">
-                        <svg width="36" height="36" viewBox="0 0 24 24" fill="white">
-                            <path
-                                d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z" />
-                        </svg>
-                    </div>
-                    <span class="icon-label">Projects</span>
-                </div>
-                <div class="desktop-icon" data-window="experience">
-                    <div class="icon-image">
-                        <svg width="36" height="36" viewBox="0 0 24 24" fill="white">
-                            <path
-                                d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
-                        </svg>
-                    </div>
-                    <span class="icon-label">Experience</span>
-                </div>
-                <div class="desktop-icon" data-window="viewer">
-                    <div class="icon-image">
-                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="white"
-                            stroke-width="1.6" stroke-linejoin="round">
-                            <path d="M12 2.6 20.4 7v10L12 21.4 3.6 17V7L12 2.6z" />
-                            <path d="M3.6 7 12 11.7 20.4 7M12 11.7v9.7" />
-                        </svg>
-                    </div>
-                    <span class="icon-label">3D Viewer</span>
-                </div>
-                <div class="desktop-icon" data-window="publications">
-                    <div class="icon-image">
-                        <svg width="36" height="36" viewBox="0 0 24 24" fill="white">
-                            <path
-                                d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z" />
-                        </svg>
-                    </div>
-                    <span class="icon-label">Publications</span>
-                </div>
-                <div class="desktop-icon" data-link="https://github.com/shrsijan">
-                    <div class="icon-image">
-                        <svg width="36" height="36" viewBox="0 0 24 24" fill="white">
-                            <path
-                                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                        </svg>
-                    </div>
-                    <span class="icon-label">GitHub</span>
-                </div>
-            </div>
+  <section>
+    <h2>Publications</h2>
+    <ol class="pubs">
+      <li>
+        <p class="title">Immersive AR/VR Learning to Enhance Pedestrian Safety</p>
+        <p class="authors">Aayush Bashyal, <b>Sijan Shrestha</b>, Bijaya Poudel, Sara Kamanmalek, Sanjib Sharma</p>
+        <p class="venue"><em>ASCE 2027: The Infrastructure and Engineering Experience</em>, Philadelphia, PA. <span class="tag">Accepted</span></p>
+      </li>
+      <li>
+        <p class="title">Scaling In-Air Monocular Depth Models for Underwater Environments Using Single-Point Ground Truth</p>
+        <p class="authors">Shuzheng Zhang, Christopher L. Crutchfield, <b>Sijan Shrestha</b>, Curt Schurgers, Ryan Kastner</p>
+        <p class="venue"><em>ACM International Conference on Underwater Networks and Systems (WUWNet)</em>, Hong Kong, 2026.</p>
+      </li>
+      <li>
+        <p class="title">Howard University-AI4PC at SemEval-2026 Task 8: Query Reformulation and Dense-Lexical Retrieval Fusion for Multi-Turn Retrieval-Augmented Generation</p>
+        <p class="authors"><b>Sijan Shrestha</b>, Saurav Aryal</p>
+        <p class="venue"><em>Proceedings of the 20th International Workshop on Semantic Evaluation (SemEval-2026)</em>, ACL, pp. 2533–2539, 2026.</p>
+      </li>
+      <li>
+        <p class="title">FishSense Mobile: A Mobile Device App for On-Deck Fisheries Management Operations</p>
+        <p class="authors">Christopher L. Crutchfield, Nykolas Rekasius, Anu Jajodia, Theodore Darci-Maher, <b>Sijan Shrestha</b>, Aayushka Budhathoki, Annabelle Chen, Brendon Mwamba, Zach Merson, Shawn Doyle, Grace Turner, Jakob Tallman, Cole Wilson, Jack Elstner, Brice X. Semmens, Curt Schurgers, Ryan Kastner</p>
+        <p class="venue"><em>IEEE OCEANS 2025 – Great Lakes</em>, Chicago, IL, pp. 1–10, Sep 2025.</p>
+      </li>
+      <li>
+        <p class="title">FishSense Lite: Experiences Automating Human Labeling by Aiming for Result Parity</p>
+        <p class="authors">Christopher L. Crutchfield, Shuzheng Zhang, Omair Qazi, <b>Sijan Shrestha</b>, Prakriti Subedi, Nathan Hui, Alli Candelmo, Jennifer Loch, Brice X. Semmens, Curt Schurgers, Ryan Kastner</p>
+        <p class="venue"><span class="tag">In submission</span>, 2026.</p>
+      </li>
+      <li>
+        <p class="title">SoK: The Last 10 Years of Firmware Security</p>
+        <p class="authors">Stephen Nwagwughiagwu, <b>Sijan Shrestha</b>, Biraj Dahal, Ifeoluwakiitan Ayandosu, Marcela S. Melara, Jeremy Blackstone</p>
+        <p class="venue"><em>ACM Computing Surveys</em>. <span class="tag">Under review</span>, 2026.</p>
+      </li>
+    </ol>
+  </section>
 
-            <!-- Windows Container -->
-            <div class="windows-container" id="windows-container">
-
-                <!-- About Window -->
-                <div class="window open" id="window-about" data-window="about"
-                    style="left: 150px; top: 50px; z-index: 10;">
-                    <div class="window-header">
-                        <div class="window-controls">
-                            <button class="window-btn close" data-action="close"></button>
-                            <button class="window-btn minimize" data-action="minimize"></button>
-                            <button class="window-btn maximize" data-action="maximize"></button>
-                        </div>
-                        <div class="window-title">About Me</div>
-                    </div>
-                    <div class="window-content">
-                        <div class="about-window">
-                            <div class="explore-hint" id="explore-hint">
-                                <svg class="hint-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                                    <path
-                                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
-                                </svg>
-                                <span class="hint-text">Double-click on desktop icons or use the dock to explore</span>
-                                <button class="hint-close" onclick="this.parentElement.style.display='none'">×</button>
-                            </div>
-                            <div class="about-card">
-                                <div class="about-header">
-                                    <div class="about-avatar">
-                                        <img src="image.png" alt="Sijan Shrestha" class="avatar-image">
-                                    </div>
-                                    <div class="about-intro">
-                                        <h1>Sijan Shrestha</h1>
-                                        <p class="about-tagline">Computer Science @ Howard University</p>
-                                        <p class="about-gpa">GPA: 4.0/4.0 | Expected: May 2027</p>
-                                        <div class="about-status">
-                                            <span class="status-dot"></span>
-                                            Open to Opportunities
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="about-body">
-                                    <p>
-                                        Undergraduate Researcher with experience in computer vision, NLP, and building
-                                        production-ready applications. Currently a REU researcher at UC San Diego
-                                        working on fish monitoring systems with deep learning.
-                                    </p>
-                                    <div class="about-details">
-                                        <div class="detail-item">
-                                            <svg class="detail-icon" width="20" height="20" viewBox="0 0 24 24"
-                                                fill="currentColor">
-                                                <path
-                                                    d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z" />
-                                            </svg>
-                                            <div>
-                                                <strong>Awards</strong>
-                                                <p>Dean's List, HU Founders Scholarship</p>
-                                            </div>
-                                        </div>
-                                        <div class="detail-item">
-                                            <svg class="detail-icon" width="20" height="20" viewBox="0 0 24 24"
-                                                fill="currentColor">
-                                                <path
-                                                    d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 16L12 15.45 7.77 18l1.12-4.81-3.73-3.23 4.92-.42L12 5l1.92 4.53 4.92.42-3.73 3.23L16.23 18z" />
-                                            </svg>
-                                            <div>
-                                                <strong>Certifications</strong>
-                                                <p>Codepath Tech Interview & Web Dev</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="about-links">
-                                        <a href="mailto:sijan.shrestha0112@gmail.com" class="about-link">
-                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                                                <path
-                                                    d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
-                                            </svg>
-                                            Email
-                                        </a>
-                                        <a href="https://linkedin.com/in/shrsijan" target="_blank" class="about-link">
-                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                                                <path
-                                                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                                            </svg>
-                                            LinkedIn
-                                        </a>
-                                        <a href="https://github.com/shrsijan" target="_blank" class="about-link">
-                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                                                <path
-                                                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                                            </svg>
-                                            GitHub
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Skills Window -->
-                <div class="window" id="window-skills" data-window="skills">
-                    <div class="window-header">
-                        <div class="window-controls">
-                            <button class="window-btn close" data-action="close"></button>
-                            <button class="window-btn minimize" data-action="minimize"></button>
-                            <button class="window-btn maximize" data-action="maximize"></button>
-                        </div>
-                        <div class="window-title">Skills</div>
-                    </div>
-                    <div class="window-content">
-                        <div class="skills-window">
-                            <div class="skills-orbit">
-                                <div class="tag-sphere" id="tag-sphere"></div>
-                                <div class="skills-orbit-caption">
-                                    <span>Drag the sphere to spin it</span>
-                                    <button class="orbit-toggle" id="orbit-toggle" type="button">Hide sphere</button>
-                                </div>
-                            </div>
-                            <div class="skills-section">
-                                <h3>Programming Languages</h3>
-                                <div class="skills-tags">
-                                    <span class="skill-tag">Python</span>
-                                    <span class="skill-tag">JavaScript</span>
-                                    <span class="skill-tag">C/C++</span>
-                                    <span class="skill-tag">Rust</span>
-                                    <span class="skill-tag">SQL</span>
-                                    <span class="skill-tag">Java</span>
-                                </div>
-                            </div>
-                            <div class="skills-section">
-                                <h3>AI/ML & Data</h3>
-                                <div class="skills-tags">
-                                    <span class="skill-tag">LangChain</span>
-                                    <span class="skill-tag">LangGraph</span>
-                                    <span class="skill-tag">PyTorch</span>
-                                    <span class="skill-tag">OpenCV</span>
-                                    <span class="skill-tag">YOLO</span>
-                                    <span class="skill-tag">Hugging Face</span>
-                                    <span class="skill-tag">Pandas</span>
-                                    <span class="skill-tag">NumPy</span>
-                                    <span class="skill-tag">Faiss</span>
-                                    <span class="skill-tag">ChromaDB</span>
-                                    <span class="skill-tag">BerTopic</span>
-                                </div>
-                            </div>
-                            <div class="skills-section">
-                                <h3>Web Development</h3>
-                                <div class="skills-tags">
-                                    <span class="skill-tag">React</span>
-                                    <span class="skill-tag">Next.js</span>
-                                    <span class="skill-tag">Flask</span>
-                                    <span class="skill-tag">Firebase</span>
-                                    <span class="skill-tag">Vercel</span>
-                                </div>
-                            </div>
-                            <div class="skills-section">
-                                <h3>Tools & DevOps</h3>
-                                <div class="skills-tags">
-                                    <span class="skill-tag">Git</span>
-                                    <span class="skill-tag">GitHub</span>
-                                    <span class="skill-tag">Docker</span>
-                                    <span class="skill-tag">Ollama</span>
-                                    <span class="skill-tag">Jupyter</span>
-                                    <span class="skill-tag">CI/CD</span>
-                                    <span class="skill-tag">VS Code</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Projects Window -->
-                <div class="window" id="window-projects" data-window="projects">
-                    <div class="window-header">
-                        <div class="window-controls">
-                            <button class="window-btn close" data-action="close"></button>
-                            <button class="window-btn minimize" data-action="minimize"></button>
-                            <button class="window-btn maximize" data-action="maximize"></button>
-                        </div>
-                        <div class="window-title">Projects</div>
-                    </div>
-                    <div class="window-content">
-                        <div class="projects-window">
-                            <h2>Featured Projects</h2>
-                            <div class="projects-grid">
-                                <div class="project-card">
-                                    <div class="project-info">
-                                        <h3>FishSense Mobile</h3>
-                                        <p class="project-highlight">Published at OCEANS Conference</p>
-                                        <p>Fish monitoring system with custom YOLOv10 model for detection/segmentation,
-                                            LiDAR-based measurement, and vector database for species identification.</p>
-                                        <div class="project-tags">
-                                            <span>YOLOv10</span>
-                                            <span>LiDAR</span>
-                                            <span>OpenCL</span>
-                                            <span>Vulkan</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="project-card">
-                                    <div class="project-info">
-                                        <h3>PantryPal</h3>
-                                        <p>Real-time inventory management with computer vision. YOLO + OpenCV pipeline
-                                            auto-detects items from video feed. AI-powered recipe recommendations.</p>
-                                        <div class="project-tags">
-                                            <span>Next.js</span>
-                                            <span>Firebase</span>
-                                            <span>YOLO</span>
-                                            <span>OpenAI</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="project-card">
-                                    <div class="project-info">
-                                        <h3>ResumeMate</h3>
-                                        <p>Next.js resume builder with real-time previews and drag-and-drop. AI chatbot
-                                            for personalized feedback. 20+ sign-ups in first month, 95% satisfaction.
-                                        </p>
-                                        <div class="project-tags">
-                                            <span>Next.js</span>
-                                            <span>jsPDF</span>
-                                            <span>OpenAI</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="project-card">
-                                    <div class="project-info">
-                                        <h3>OCR Automation System</h3>
-                                        <p>Mask R-CNN pipeline for archival document processing. Automated page
-                                            segmentation, metadata detection, and structured data extraction. 20%
-                                            efficiency improvement.</p>
-                                        <div class="project-tags">
-                                            <span>PyTorch</span>
-                                            <span>Mask R-CNN</span>
-                                            <span>OCR</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Experience Window -->
-                <div class="window" id="window-experience" data-window="experience">
-                    <div class="window-header">
-                        <div class="window-controls">
-                            <button class="window-btn close" data-action="close"></button>
-                            <button class="window-btn minimize" data-action="minimize"></button>
-                            <button class="window-btn maximize" data-action="maximize"></button>
-                        </div>
-                        <div class="window-title">Experience</div>
-                    </div>
-                    <div class="window-content">
-                        <div class="experience-window">
-                            <div class="timeline">
-                                <div class="timeline-item">
-                                    <div class="timeline-dot"></div>
-                                    <div class="timeline-content">
-                                        <div class="timeline-header">
-                                            <span class="timeline-date">Jun 2025 - Present</span>
-                                            <span class="timeline-badge current">Current</span>
-                                        </div>
-                                        <h3>Undergraduate Researcher (REU)</h3>
-                                        <p class="timeline-company">University of California San Diego</p>
-                                        <ul>
-                                            <li>Developed fish monitoring system with custom YOLOv10 for
-                                                detection/segmentation</li>
-                                            <li>Co-authored FishSense Mobile paper (Accepted at OCEANS Conference)</li>
-                                            <li>Prototyping deepwater camera on Rubik Pi 3 with OpenCL/Vulkan
-                                                acceleration</li>
-                                        </ul>
-                                        <div class="timeline-tags">
-                                            <span>YOLOv10</span>
-                                            <span>LiDAR</span>
-                                            <span>Computer Vision</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="timeline-item">
-                                    <div class="timeline-dot"></div>
-                                    <div class="timeline-content">
-                                        <div class="timeline-header">
-                                            <span class="timeline-date">Sep 2024 - Present</span>
-                                            <span class="timeline-badge current">Current</span>
-                                        </div>
-                                        <h3>MSRC Scholar</h3>
-                                        <p class="timeline-company">Howard University</p>
-                                        <ul>
-                                            <li>Engineered OCR automation with automatic folder detection, 20%
-                                                efficiency gain</li>
-                                            <li>Built Mask R-CNN segmentation pipeline for archival document processing
-                                            </li>
-                                        </ul>
-                                        <div class="timeline-tags">
-                                            <span>PyTorch</span>
-                                            <span>Mask R-CNN</span>
-                                            <span>OCR</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="timeline-item">
-                                    <div class="timeline-dot"></div>
-                                    <div class="timeline-content">
-                                        <div class="timeline-header">
-                                            <span class="timeline-date">Jun 2024 - Aug 2024</span>
-                                        </div>
-                                        <h3>Undergraduate Research Assistant</h3>
-                                        <p class="timeline-company">Howard University</p>
-                                        <ul>
-                                            <li>Analyzed 1M+ Amazon/Yelp reviews using Pandas and NLP</li>
-                                            <li>Built TF-IDF & Word2Vec pipeline with Random Forest & XGBoost, 10%
-                                                accuracy boost</li>
-                                        </ul>
-                                        <div class="timeline-tags">
-                                            <span>NLP</span>
-                                            <span>XGBoost</span>
-                                            <span>GPT-4</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="timeline-item">
-                                    <div class="timeline-dot"></div>
-                                    <div class="timeline-content">
-                                        <div class="timeline-header">
-                                            <span class="timeline-date">Oct 2023 - May 2024</span>
-                                        </div>
-                                        <h3>Research & Technical Support Assistant</h3>
-                                        <p class="timeline-company">Howard University - AIM-AHEAD Connect</p>
-                                        <ul>
-                                            <li>Built agentic GenAI app using LangChain, OpenAI, & Llama</li>
-                                            <li>Provided technical support to 50+ stakeholders in Python, DS, & ML</li>
-                                        </ul>
-                                        <div class="timeline-tags">
-                                            <span>LangChain</span>
-                                            <span>OpenAI</span>
-                                            <span>Llama</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Publications Window -->
-                <div class="window" id="window-publications" data-window="publications">
-                    <div class="window-header">
-                        <div class="window-controls">
-                            <button class="window-btn close" data-action="close"></button>
-                            <button class="window-btn minimize" data-action="minimize"></button>
-                            <button class="window-btn maximize" data-action="maximize"></button>
-                        </div>
-                        <div class="window-title">Publications</div>
-                    </div>
-                    <div class="window-content">
-                        <div class="publications-window">
-                            <h2>Publications</h2>
-                            <div class="pub-list">
-                                <div class="pub-card">
-                                    <div class="pub-icon">
-                                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                                            <path
-                                                d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6H6zm7 1.5L18.5 9H13V3.5zM8 13h8v1.6H8V13zm0 3.4h8V18H8v-1.6zm0-6.8h3v1.6H8V9.6z" />
-                                        </svg>
-                                    </div>
-                                    <div class="pub-info">
-                                        <h3>Howard University-AI4PC at SemEval-2026 Task 8: Query Reformulation and
-                                            Dense-Lexical Retrieval Fusion for Multi-Turn Retrieval-Augmented
-                                            Generation</h3>
-                                        <p class="pub-authors">Sijan Shrestha, Saurav Aryal</p>
-                                        <p class="pub-venue">Proceedings of the 20th International Workshop on
-                                            Semantic Evaluation (SemEval-2026)</p>
-                                        <div class="pub-tags">
-                                            <span>Retrieval-Augmented Generation</span>
-                                            <span>Dense Retrieval</span>
-                                            <span>Query Reformulation</span>
-                                        </div>
-                                        <div class="pub-links">
-                                            <a href="https://aclanthology.org/2026.semeval-1.320.pdf" target="_blank"
-                                                rel="noopener">
-                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                                                    <path
-                                                        d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
-                                                </svg>
-                                                PDF
-                                            </a>
-                                            <a href="https://aclanthology.org/2026.semeval-1.320/" target="_blank"
-                                                rel="noopener">
-                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                                                    <path
-                                                        d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM5 5h5V3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-5h-2v5H5V5z" />
-                                                </svg>
-                                                ACL Anthology
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="pub-card">
-                                    <div class="pub-icon">
-                                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                                            <path
-                                                d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6H6zm7 1.5L18.5 9H13V3.5zM8 13h8v1.6H8V13zm0 3.4h8V18H8v-1.6zm0-6.8h3v1.6H8V9.6z" />
-                                        </svg>
-                                    </div>
-                                    <div class="pub-info">
-                                        <h3>FishSense Mobile: A Mobile Device App for on-Deck Fisheries Management
-                                            Operations</h3>
-                                        <p class="pub-authors">C. L. Crutchfield, et al. <span class="pub-me">(incl.
-                                                Sijan Shrestha)</span></p>
-                                        <p class="pub-venue">OCEANS 2025 - Great Lakes, Chicago, IL, USA, 2025, pp.
-                                            1-10. doi: 10.23919/OCEANS59106.2025.11245071</p>
-                                        <div class="pub-tags">
-                                            <span>LiDAR</span>
-                                            <span>Edge Computing</span>
-                                            <span>Computer Vision</span>
-                                            <span>Citizen Science</span>
-                                        </div>
-                                        <div class="pub-links">
-                                            <a href="https://ieeexplore.ieee.org/abstract/document/11245071"
-                                                target="_blank" rel="noopener">
-                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                                                    <path
-                                                        d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM5 5h5V3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-5h-2v5H5V5z" />
-                                                </svg>
-                                                IEEE Xplore
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-
-                <!-- 3D Viewer Window -->
-                <div class="window" id="window-viewer" data-window="viewer"
-                    style="left: 260px; top: 90px; width: 620px; height: 520px;">
-                    <div class="window-header">
-                        <div class="window-controls">
-                            <button class="window-btn close" data-action="close"></button>
-                            <button class="window-btn minimize" data-action="minimize"></button>
-                            <button class="window-btn maximize" data-action="maximize"></button>
-                        </div>
-                        <div class="window-title">3D Viewer</div>
-                    </div>
-                    <div class="window-content viewer-content">
-                        <div class="viewer-stage">
-                            <canvas class="viewer-canvas" id="viewer-canvas"></canvas>
-                            <div class="viewer-hud">
-                                <span class="viewer-backend" id="viewer-backend">starting</span>
-                                <span class="viewer-tip">drag to orbit &middot; scroll to zoom</span>
-                            </div>
-                        </div>
-                        <div class="viewer-controls">
-                            <button class="viewer-shape active" data-shape="knot" type="button">Torus Knot</button>
-                            <button class="viewer-shape" data-shape="sphere" type="button">Icosphere</button>
-                            <button class="viewer-shape" data-shape="torus" type="button">Torus</button>
-                        </div>
-                    </div>
-                </div>
-
-
-            </div>
-        </div>
-
-        <!-- Dock -->
-        <div class="dock" id="dock">
-            <div class="dock-item active" data-window="about" title="About Me">
-                <svg class="dock-icon-svg" width="28" height="28" viewBox="0 0 24 24" fill="white">
-                    <path
-                        d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z" />
-                </svg>
-            </div>
-            <div class="dock-item" data-window="skills" title="Skills">
-                <svg class="dock-icon-svg" width="28" height="28" viewBox="0 0 24 24" fill="white">
-                    <path
-                        d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22l-1.91 3.32c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.07.63-.07.94s.02.63.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" />
-                </svg>
-            </div>
-            <div class="dock-item" data-window="projects" title="Projects">
-                <svg class="dock-icon-svg" width="28" height="28" viewBox="0 0 24 24" fill="white">
-                    <path
-                        d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z" />
-                </svg>
-            </div>
-            <div class="dock-item" data-window="viewer" title="3D Viewer">
-                <svg class="dock-icon-svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white"
-                    stroke-width="1.6" stroke-linejoin="round">
-                    <path d="M12 2.6 20.4 7v10L12 21.4 3.6 17V7L12 2.6z" />
-                    <path d="M3.6 7 12 11.7 20.4 7M12 11.7v9.7" />
-                </svg>
-            </div>
-            <div class="dock-item" data-window="experience" title="Experience">
-                <svg class="dock-icon-svg" width="28" height="28" viewBox="0 0 24 24" fill="white">
-                    <path
-                        d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
-                </svg>
-            </div>
-            <div class="dock-item" data-window="publications" title="Publications">
-                <svg class="dock-icon-svg" width="28" height="28" viewBox="0 0 24 24" fill="white">
-                    <path
-                        d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z" />
-                </svg>
-            </div>
-        </div>
+  <section>
+    <h2>Research</h2>
+    <div class="exp">
+      <div class="exp-head"><b>UC San Diego, FishSense</b> <span>Jun 2025 – Present</span></div>
+      <p class="exp-sub">Project Lead, Engineers for Exploration · Advisors: Dr. Ryan Kastner, Dr. Curt Schurgers</p>
+      <p>Built fish detection and species ID models for FishSense Mobile and integrated LiDAR depth to compute 3D snout-to-fork length, measuring within 1.92 cm of manual measuring boards (R² = 0.994). Deployed DA3Metric-Large depth estimation on the Rubik Pi 3 NPU using ONNX Runtime and QNN EP with an A16W8 quantized decoder, running 23× faster than CPU at 0.56% depth error vs. FP32.</p>
     </div>
+    <div class="exp">
+      <div class="exp-head"><b>UC San Diego, Kastner Research Group</b> <span>Jun 2026 – Aug 2026</span></div>
+      <p class="exp-sub">Visiting Scholar · Advisor: Dr. Ryan Kastner</p>
+      <p>Pruned a 32-member AmigoLUT (LUT-based NNs) ensemble to 8 via k-means member selection and fine-tuning, reaching 98.14% on MNIST vs. 96.83% for an 8-member ensemble trained from scratch at equal LUT cost. Outperformed the full 32-member ensemble (97.46%) with 4× fewer estimated LUTs on Xilinx VU9P.</p>
+    </div>
+    <div class="exp">
+      <div class="exp-head"><b>Howard University, AI4PC Lab</b> <span>Sep 2025 – Mar 2026</span></div>
+      <p class="exp-sub">Undergraduate Researcher · Advisor: Dr. Saurav Aryal</p>
+      <p>Designed a training-free multi-turn RAG pipeline (Llama-3.3-70B) with query rewriting, HyDE, RRF-fused BM25 and dense retrieval, and reranking. 2nd of 29 teams at SemEval-2026 Task 8.</p>
+    </div>
+    <div class="exp">
+      <div class="exp-head"><b>Howard University, Moorland-Spingarn Research Center</b> <span>Sep 2024 – Jun 2026</span></div>
+      <p class="exp-sub">MSRC Scholar</p>
+      <p>Raised Black Press Archives digitization throughput by 20% with automated OCR and Mask R-CNN segmentation; trained neural network-based OCR models that increased coverage by 30% in old microfilm scans.</p>
+    </div>
+    <details class="more">
+      <summary>Earlier research</summary>
+      <ul>
+        <li><b>Civil &amp; Environmental Engineering</b>, Howard (2026). Simulation logic for a VR pedestrian safety trainer for children on Meta Quest 3. Advisor: Dr. Sanjib Sharma.</li>
+        <li><b>Department of Mathematics</b>, Howard (2025). Automated the Maclaurin series-based Differential Transform Method in Python and compared its accuracy against Runge–Kutta solvers. Advisor: Dr. Meenakshi Nerolu.</li>
+        <li><b>Howard University</b> (2024). Predicted customer behavior from 1M+ Amazon and Yelp reviews, improving accuracy by 10% using LLM-based sentiment analysis. Advisor: Dr. Anietie Andy.</li>
+        <li><b>AIM-AHEAD Connect</b> (2023–2024). Supported 50+ health researchers in Python and machine learning; built a retrieval-based help desk chatbot. Advisor: Dr. Legand Burge.</li>
+      </ul>
+    </details>
+  </section>
 
-    <script src="js/gfx.js"></script>
-    <script src="js/wallpaper.js"></script>
-    <script src="js/viewer.js"></script>
-    <script src="js/tagsphere.js"></script>
-    <script src="script.js"></script>
+  <section>
+    <h2>Teaching &amp; Mentorship</h2>
+    <ul class="plain">
+      <li>Teaching Assistant, Fundamentals of Algorithms, Howard University <span class="date-r">Fall 2026</span></li>
+      <li>Teaching Assistant, Introduction to Data Science, Howard University <span class="date-r">Spring 2025</span></li>
+      <li>Mentor to two undergraduates on camera and laser calibration for underwater 3D reconstruction <span class="date-r">2026 – Present</span></li>
+      <li>Mentor to five high school students on heritage-site classifiers across Nepal (Uunchai Summer Program) <span class="date-r">Summer 2026</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Awards</h2>
+    <ul class="plain">
+      <li>Tapia Conference Scholarship and Poster Award <span class="date-r">Sep 2026</span></li>
+      <li>H &amp; H Robinson Scholarship <span class="date-r">Aug 2026</span></li>
+      <li>Google Capacity Scholarship <span class="date-r">Jan 2026</span></li>
+      <li>UC-HBCU Matthew Henson Fellowship, UC San Diego <span class="date-r">2025 – 2027</span></li>
+      <li>MSRC Scholar, Moorland-Spingarn Research Center <span class="date-r">2024 – 2026</span></li>
+      <li>Founders Scholarship, Howard University <span class="date-r">2023 – 2027</span></li>
+      <li>Dean's List, Howard University <span class="date-r">2023 – Present</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Service</h2>
+    <ul class="plain">
+      <li>Reviewer, SemEval-2026 Task 8 system description papers <span class="date-r">2026</span></li>
+      <li>Vice President (2026–27), Secretary (2025–26), Howard University Nepalese Students Association <span class="date-r">2025 – Present</span></li>
+    </ul>
+  </section>
+
+  <footer>Last updated November 2026</footer>
+</main>
 </body>
-
 </html>
